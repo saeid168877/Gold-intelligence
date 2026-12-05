@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090e17">
+<meta name="description" content="داشبورد حرفه‌ای و زنده تحلیل بازار طلا، دلار و اخبار اقتصادی">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gold Intel">
+<link rel="manifest" href="./manifest.json">
+<title>Gold Intelligence | مرکز تحلیل طلا</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#080d16;--panel:#111a28;--panel2:#172235;
+ --border:#263449;--gold:#e0b45e;--text:#e9eef6;
+ --muted:#8796aa;--green:#20c997;--red:#f16b78;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Vazirmatn',sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#0c1421;border-bottom:1px solid var(--border);
+ padding:14px 20px;display:flex;
+ align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:39px;height:39px;border-radius:10px;
+ background:#e0b45e20;color:var(--gold);
+ display:grid;place-items:center;font-size:23px
+}
+.brand b{font-size:15px;letter-spacing:.4px}
+.brand small{display:block;color:var(--muted);font-size:10px}
+.header-info{text-align:left;font-size:11px;color:var(--muted)}
+.live{color:var(--green)}
+.live:before{
+ content:"";display:inline-block;width:7px;height:7px;
+ border-radius:50%;background:var(--green);margin-left:6px
+}
+#clock{font-size:12px;color:var(--text);margin-top:5px}
+main{max-width:1550px;margin:auto;padding:20px}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:22px 0 12px
+}
+.section-head h2{font-size:14px;margin:0}
+.section-head span{font-size:10px;color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px
+}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:10px;overflow:hidden;min-width:0
+}
+.market{padding:15px}
+.market small{color:var(--muted);font-size:11px}
+.market strong{
+ display:block;color:var(--gold);font-size:19px;
+ margin-top:7px
+}
+.market p{margin:4px 0 0;color:var(--muted);font-size:10px}
+.market .line{height:2px;background:var(--gold);opacity:.55;margin-top:14px}
+.main-grid{
+ display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);
+ gap:13px
+}
+.card-title{
+ padding:14px 16px;border-bottom:1px solid var(--border);
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:12px;font-weight:700
+}
+.tag{
+ font-size:10px;color:var(--gold);
+ background:#e0b45e18;padding:4px 9px;border-radius:5px
+}
+.chart{height:500px;width:100%}
+.tv-container{height:100%;width:100%}
+.tv-container>div{height:100%;width:100%}
+.tv-container iframe{width:100%;height:100%;border:0}
+.sidebar{display:flex;flex-direction:column;gap:13px}
+.side-content{padding:15px}
+.side-content p{color:var(--muted);font-size:11px;line-height:2}
+.row{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:11px 0;border-bottom:1px solid var(--border);
+ font-size:11px;gap:8px
+}
+.row:last-child{border:0}
+.row span{color:var(--muted)}
+.gold{color:var(--gold)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.note{
+ background:#e0b45e0e;border-right:3px solid var(--gold);
+ padding:11px;border-radius:5px;
+ color:#d5c49e;font-size:10px;line-height:2
+}
+.calendar{height:570px;width:100%}
+.market-overview{height:420px;width:100%}
+.bottom{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:13px;margin-top:13px
+}
+.check{padding:14px 16px}
+.check .row{line-height:1.8}
+footer{
+ text-align:center;color:var(--muted);
+ font-size:10px;border-top:1px solid var(--border);
+ margin-top:28px;padding:20px;line-height:2
+}
+button{
+ background:var(--gold);color:#17120a;border:0;
+ padding:9px 13px;border-radius:6px;
+ font-family:inherit;font-weight:700;cursor:pointer
+}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main-grid,.bottom{grid-template-columns:1fr}
+ .chart{height:420px}
+}
+@media(max-width:480px){
+ header{padding:12px}
+ main{padding:12px}
+ .brand b{font-size:12px}
+ .chart{height:360px}
+ .calendar{height:600px}
+ .market-overview{height:400px}
+ .market strong{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="brand">
+  <div class="logo">◆</div>
+  <div>
+   <b>GOLD INTELLIGENCE</b>
+   <small>مرکز هوشمند تحلیل بازارهای مالی</small>
+  </div>
+ </div>
+ <div class="header-info">
+  <div class="live">وضعیت داشبورد</div>
+  <div id="clock">در حال بارگذاری ساعت...</div>
+ </div>
+</header>
+
+<main>
+
+ <div class="section-head">
+  <h2>نمای کلی بازارهای جهانی</h2>
+  <span>GLOBAL MARKET WATCH</span>
+ </div>
+
+ <div class="grid">
+  <div class="card market">
+   <small>طلای جهانی</small>
+   <strong>XAU / USD</strong>
+   <p>قیمت از TradingView</p>
+   <div class="line"></div>
+  </div>
+  <div class="card market">
+   <small>شاخص دلار آمریکا</small>
+   <strong>DXY</strong>
+   <p>قدرت دلار در بازار جهانی</p>
+   <div class="line"></div>
+  </div>
+  <div class="card market">
+   <small>یورو به دلار</small>
+   <strong>EUR / USD</strong>
+   <p>بازار ارز جهانی</p>
+   <div class="line"></div>
+  </div>
+  <div class="card market">
+   <small>اوراق خزانه ۱۰ ساله</small>
+   <strong>US 10Y</strong>
+   <p>بازده اوراق آمریکا</p>
+   <div class="line"></div>
+  </div>
+ </div>
+
+ <div class="section-head">
+  <h2>تحلیل نموداری XAUUSD</h2>
+  <span>LIVE CHART</span>
+ </div>
+
+ <div class="main-grid">
+  <section class="card">
+   <div class="card-title">
+    <span>نمودار حرفه‌ای طلا</span>
+    <span class="tag">XAUUSD</span>
+   </div>
+   <div class="chart">
+    <div id="gold-chart" class="tv-container"></div>
+   </div>
+  </section>
+
+  <aside class="sidebar">
+   <section class="card">
+    <div class="card-title">شاخص‌های تأثیرگذار</div>
+    <div class="side-content">
+     <div class="row"><span>شاخص دلار</span><b>DXY</b></div>
+     <div class="row"><span>بازده اوراق</span><b>US10Y</b></div>
+     <div class="row"><span>نرخ بهره</span><b>FED</b></div>
+     <div class="row"><span>تورم آمریکا</span><b>CPI / PCE</b></div>
+     <div class="row"><span>اشتغال آمریکا</span><b>NFP</b></div>
+    </div>
+   </section>
+
+   <section class="card">
+    <div class="card-title">تحلیل بنیادی طلا</div>
+    <div class="side-content">
+     <p>
+      دلار آمریکا، نرخ بهره، بازده اوراق خزانه،
+      تورم و انتظارات سیاست پولی فدرال رزرو
+      از عوامل مهم تأثیرگذار بر طلا هستند.
+     </p>
+     <div class="note">
+      افزایش دلار و بازده اوراق می‌تواند فشار نزولی
+      بر طلا ایجاد کند؛ اما واکنش بازار به شرایط
+      اقتصادی و انتظارات معامله‌گران بستگی دارد.
+     </div>
+    </div>
+   </section>
+
+   <section class="card">
+    <div class="card-title">مدیریت ریسک</div>
+    <div class="side-content">
+     <div class="row"><span>اخبار پرریسک</span><b class="gold">بررسی تقویم</b></div>
+     <div class="row"><span>حد ضرر</span><b class="green">ضروری</b></div>
+     <div class="row"><span>حجم معامله</span><b>کنترل ریسک</b></div>
+    </div>
+   </section>
+  </aside>
+ </div>
+
+ <div class="section-head">
+  <h2>تقویم اقتصادی آمریکا</h2>
+  <span>NFP · CPI · PCE · FOMC</span>
+ </div>
+
+ <section class="card">
+  <div class="card-title">
+   <span>اخبار و رویدادهای اقتصادی</span>
+   <span class="tag">ECONOMIC CALENDAR</span>
+  </div>
+  <div class="calendar">
+   <div id="economic-calendar" class="tv-container"></div>
+  </div>
+ </section>
+
+ <div class="section-head">
+  <h2>رصد بازارهای مرتبط</h2>
+  <span>MARKET OVERVIEW</span>
+ </div>
+
+ <section class="card">
+  <div class="market-overview">
+   <div id="market-overview" class="tv-container"></div>
+  </div>
+ </section>
+
+ <div class="bottom">
+  <section class="card">
+   <div class="card-title">چک‌لیست معامله طلا</div>
+   <div class="check">
+    <div class="row"><span>بررسی روند روزانه</span><b class="gold">01</b></div>
+    <div class="row"><span>شناسایی حمایت و مقاومت</span><b class="gold">02</b></div>
+    <div class="row"><span>بررسی DXY و US10Y</span><b class="gold">03</b></div>
+    <div class="row"><span>بررسی اخبار NFP و CPI</span><b class="gold">04</b></div>
+    <div class="row"><span>تعیین حد ضرر و حجم</span><b class="gold">05</b></div>
+   </div>
+  </section>
+
+  <section class="card">
+   <div class="card-title">راهنمای استفاده</div>
+   <div class="side-content">
+    <p>
+     نمودار برای مشاهده حرکت قیمت و تقویم برای
+     بررسی رویدادهای اقتصادی است. برای تحلیل
+     دقیق، داده‌های واقعی و زمان انتشار هر خبر
+     را از منبع آن بررسی کن.
+    </p>
+    <div class="note">
+     این داشبورد ابزار اطلاعاتی است و سیگنال
+     قطعی خرید یا فروش ارائه نمی‌کند.
+    </div>
+   </div>
+  </section>
+ </div>
+
+</main>
+
+<footer>
+ GOLD INTELLIGENCE TERMINAL · نسخه 1.0
+ <br>
+ داده‌های نمودار و تقویم وابسته به سرویس TradingView هستند.
+ <br>
+ برای نمایش اطلاعات زنده اتصال اینترنت لازم است.
+</footer>
+
+<script>
+"use strict";
+
+function updateClock(){
+ const clock=document.getElementById("clock");
+ try{
+  clock.textContent=new Intl.DateTimeFormat("fa-IR",{
+   timeZone:"Europe/Berlin",
+   dateStyle:"medium",
+   timeStyle:"medium"
+  }).format(new Date());
+ }catch(e){
+  clock.textContent=new Date().toLocaleString();
+ }
+}
+updateClock();
+setInterval(updateClock,1000);
+
+function loadTradingView(id,widgetName,config){
+ const root=document.getElementById(id);
+ if(!root)return;
+
+ const container=document.createElement("div");
+ container.className="tradingview-widget-container";
+ container.style.width="100%";
+ container.style.height="100%";
+
+ const widget=document.createElement("div");
+ widget.className="tradingview-widget-container__widget";
+ widget.style.width="100%";
+ widget.style.height="100%";
+ container.appendChild(widget);
+
+ const script=document.createElement("script");
+ script.async=true;
+ script.src="https://s3.tradingview.com/external-embedding/embed-widget-"+widgetName+".js";
+ script.textContent=JSON.stringify(config);
+ container.appendChild(script);
+ root.appendChild(container);
+}
+
+loadTradingView("gold-chart","advanced-chart",{
+ autosize:true,
+ symbol:"OANDA:XAUUSD",
+ interval:"60",
+ timezone:"Europe/Berlin",
+ theme:"dark",
+ style:"1",
+ locale:"en",
+ enable_publishing:false,
+ allow_symbol_change:true,
+ hide_side_toolbar:false,
+ withdateranges:true,
+ details:true,
+ hotlist:false,
+ calendar:false,
+ support_host:"https://www.tradingview.com"
+});
+
+loadTradingView("economic-calendar","economic-calendar",{
+ colorTheme:"dark",
+ isTransparent:true,
+ width:"100%",
+ height:"100%",
+ locale:"en",
+ importanceFilter:"0,1",
+ countryFilter:"us"
+});
+
+loadTradingView("market-overview","market-overview",{
+ colorTheme:"dark",
+ dateRange:"1D",
+ showChart:true,
+ locale:"en",
+ isTransparent:true,
+ showSymbolLogo:true,
+ showFloatingTooltip:false,
+ width:"100%",
+ height:"100%",
+ tabs:[
+  {
+   title:"بازار ارز",
+   symbols:[
+    {s:"OANDA:XAUUSD",d:"طلا"},
+    {s:"TVC:DXY",d:"شاخص دلار"},
+    {s:"FX:EURUSD",d:"یورو دلار"},
+    {s:"FX:USDJPY",d:"دلار ین"}
+   ]
+  },
+  {
+   title:"اوراق و شاخص‌ها",
+   symbols:[
+    {s:"TVC:US10Y",d:"اوراق 10 ساله"},
+    {s:"TVC:US02Y",d:"اوراق 2 ساله"},
+    {s:"TVC:VIX",d:"شاخص VIX"}
+   ]
+  }
+ ]
+});
+
+if("serviceWorker" in navigator && location.protocol==="https:"){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(err=>console.warn("Service worker:",err));
+ });
+}
+</script>
+</body>
+</html>
