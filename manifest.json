@@ -1,0 +1,22 @@
+
+{
+  "name": "Gold Intelligence",
+  "short_name": "Gold Intel",
+  "description": "داشبورد زنده تحلیل طلای جهانی و بازارهای مالی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090e17",
+  "theme_color": "#090e17",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
